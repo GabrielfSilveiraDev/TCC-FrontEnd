@@ -8,6 +8,7 @@ import EstadoDetailPage from "@/pages/EstadoDetailPage"
 import CargosPage from "@/pages/CargosPage"
 import CargoDetailPage from "@/pages/CargoDetailPage"
 import ComparativoPage from "@/pages/ComparativoPage"
+import CargosPadronizadosPage from "@/pages/CargosPadronizadosPage"
 
 export default function App() {
   return (
@@ -21,6 +22,7 @@ export default function App() {
         <Route path="estados/:sigla" element={<EstadoDetailPage />} />
         <Route path="cargos" element={<CargosPage />} />
         <Route path="cargos/:cargo" element={<CargoDetailPage />} />
+        <Route path="cargos-padronizados" element={<CargosPadronizadosPage />} />
         <Route path="comparativo" element={<ComparativoPage />} />
       </Route>
     </Routes>

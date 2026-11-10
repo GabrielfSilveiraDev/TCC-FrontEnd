@@ -6,6 +6,7 @@ import {
   Briefcase,
   LandmarkIcon,
   GitCompare,
+  ArrowLeftRight,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Separator } from "@/components/ui/separator"
@@ -15,6 +16,7 @@ const navItems = [
   { to: "/servidores", label: "Servidores", icon: Users },
   { to: "/estados", label: "Por Estado", icon: MapPin },
   { to: "/cargos", label: "Por Cargo", icon: Briefcase },
+  { to: "/cargos-padronizados", label: "Cargo entre TCEs", icon: ArrowLeftRight },
   { to: "/comparativo", label: "Comparativo", icon: GitCompare },
 ]
 

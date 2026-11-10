@@ -5,6 +5,7 @@ const titles: Record<string, string> = {
   "/servidores": "Tabela de Servidores",
   "/estados": "Comparativo por Estado",
   "/cargos": "Comparativo por Cargo",
+  "/cargos-padronizados": "Cargo padronizado entre tribunais",
 }
 
 export function Topbar() {

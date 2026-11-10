@@ -20,9 +20,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { ESTADOS_BR } from "@/lib/constants"
+import { ESTADOS_BR, GRUPOS_CARGO } from "@/lib/constants"
 import { useCargos } from "@/hooks/useCargos"
+import { useCargosPadronizados } from "@/hooks/useCargosPadronizados"
 import { useEstadoCargos } from "@/hooks/useEstadoCargos"
+import { CargoPadronizadoCombobox } from "@/features/cargos-padronizados/CargoPadronizadoCombobox"
 import { cn } from "@/lib/utils"
 
 interface ServidoresFiltersProps {
@@ -48,14 +50,36 @@ export function ServidoresFilters({ filtros, onChange, hideEstado, hideCargo, es
     ? cargosDoEstado.map((c) => c.cargo)
     : todosCargos.map((c) => c.descricao)
 
-  const hasFilters = !!(filtros.nome || (!hideCargo && filtros.cargo) || (!hideEstado && filtros.estado) || filtros.competencia)
+  const { data: cargosPadronizados } = useCargosPadronizados()
+
+  const hasFilters = !!(
+    filtros.nome ||
+    (!hideCargo && filtros.cargo) ||
+    filtros.cargo_padronizado ||
+    filtros.grupo_cargo ||
+    (!hideEstado && filtros.estado) ||
+    filtros.competencia
+  )
 
   function handleClear() {
     onChange({
       nome: "",
       cargo: hideCargo ? filtros.cargo : "",
+      cargo_padronizado: "",
+      grupo_cargo: "",
       estado: hideEstado ? filtros.estado : "",
       competencia: "",
+    })
+  }
+
+  // Trocar o grupo descarta o cargo padronizado que não pertence a ele
+  function handleGrupoChange(grupo: string) {
+    const cargoAtual = cargosPadronizados.find((c) => c.cargo_padronizado === filtros.cargo_padronizado)
+    const manterCargo = !grupo || cargoAtual?.grupo_cargo === grupo
+    onChange({
+      ...filtros,
+      grupo_cargo: grupo,
+      cargo_padronizado: manterCargo ? filtros.cargo_padronizado : "",
     })
   }
 
@@ -148,6 +172,37 @@ export function ServidoresFilters({ filtros, onChange, hideEstado, hideCargo, es
         </Popover>
       </div>
       )}
+
+      {/* Grupo do cargo padronizado */}
+      <div className="flex min-w-[170px] flex-col gap-1.5">
+        <Label className="text-xs text-muted-foreground">Grupo de cargo</Label>
+        <Select
+          value={filtros.grupo_cargo || "all"}
+          onValueChange={(v) => handleGrupoChange(v === "all" ? "" : v)}
+        >
+          <SelectTrigger>
+            <SelectValue placeholder="Todos" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">Todos os grupos</SelectItem>
+            {GRUPOS_CARGO.map((g) => (
+              <SelectItem key={g.value} value={g.value}>
+                {g.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+
+      {/* Cargo padronizado — equivalência entre tribunais */}
+      <div className="flex min-w-[220px] flex-1 flex-col gap-1.5">
+        <Label className="text-xs text-muted-foreground">Cargo padronizado</Label>
+        <CargoPadronizadoCombobox
+          value={filtros.cargo_padronizado ?? ""}
+          grupo={filtros.grupo_cargo || undefined}
+          onChange={(cargo) => onChange({ ...filtros, cargo_padronizado: cargo })}
+        />
+      </div>
 
       {/* Estado */}
       {!hideEstado && (

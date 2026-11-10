@@ -16,6 +16,7 @@ import { SalaryLineChart } from "@/components/charts/SalaryLineChart"
 import { SalaryPieChart } from "@/components/charts/SalaryPieChart"
 import { KpiCard } from "@/components/layout/KpiCard"
 import { formatCurrency } from "@/lib/utils"
+import { rotuloGrupo } from "@/lib/constants"
 import { servidorService } from "@/services/servidorService"
 import { useServidorHistorico } from "@/hooks/useServidorHistorico"
 import type { Servidor } from "@/types"
@@ -108,6 +109,11 @@ export default function ServidorDetailPage() {
                 <div>
                   <p className="text-xs text-muted-foreground">Cargo</p>
                   <p className="font-medium">{servidor?.cargo}</p>
+                  {servidor?.cargo_padronizado && (
+                    <p className="text-xs text-muted-foreground">
+                      {servidor.cargo_padronizado} · {rotuloGrupo(servidor.grupo_cargo)}
+                    </p>
+                  )}
                 </div>
               </div>
               <div className="flex items-center gap-2">

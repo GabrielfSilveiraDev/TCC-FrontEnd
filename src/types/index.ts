@@ -4,6 +4,9 @@ export interface Servidor {
   nome: string
   cpf: string
   cargo: string
+  /** Cargo comum entre tribunais (objetivo f) — a equivalência é por tribunal + cargo publicado */
+  cargo_padronizado: string | null
+  grupo_cargo: GrupoCargo | null
   orgao: string
   estado: string
   /** Matrícula do servidor — null para estados sem matrícula (ex: RS) */
@@ -83,10 +86,56 @@ export interface PaginationParams {
 export interface ServidorFiltros {
   nome?: string
   cargo?: string
+  cargo_padronizado?: string
+  grupo_cargo?: string
   estado?: string
   orgao?: string
   competencia?: string
 }
+
+/** Grupos dos cargos padronizados (ver GRUPOS_CARGO em lib/constants) */
+export type GrupoCargo =
+  | "membro"
+  | "controle_externo"
+  | "comissionado"
+  | "apoio"
+  | "cedido"
+  | "inativo"
+  | "pensionista"
+  | "estagiario"
+  | "nao_informado"
+
+/** Cargo padronizado: GET /cargos/padronizados */
+export interface CargoPadronizado {
+  cargo_padronizado: string
+  grupo_cargo: GrupoCargo
+}
+
+/** Resumo por cargo padronizado: GET /cargos/padronizados/resumo */
+export interface ResumoCargoPadronizado extends CargoPadronizado {
+  total_tribunais: number
+  /** Servidores distintos (tribunal + matrícula) */
+  total_servidores: number
+  /** Registros servidor × mês */
+  total_registros: number
+  media_bruta: number
+  media_salario_base: number
+  media_liquida: number
+  media_descontos: number
+  media_beneficios: number
+}
+
+/** Métricas com média e mediana na comparação entre tribunais */
+export type MetricaCargo = "bruta" | "salario_base" | "beneficios" | "liquida"
+export type EstatisticaCargo = "media" | "mediana"
+
+/** Um tribunal × ano na comparação: GET /cargos/padronizados/{cargo}/estados/resumo */
+export type ComparacaoCargoItem = {
+  estado: string
+  ano: number
+  total_registros: number
+  total_servidores: number
+} & Record<`${EstatisticaCargo}_${MetricaCargo}`, number | null>
 
 /** Resposta paginada genérica da API */
 export interface PaginatedResponse<T> {
