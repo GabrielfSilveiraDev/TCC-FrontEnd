@@ -2,6 +2,7 @@ import { type ColumnDef } from "@tanstack/react-table"
 import { useNavigate } from "react-router-dom"
 import type { Servidor } from "@/types"
 import { formatCurrency } from "@/lib/utils"
+import { rotuloGrupo } from "@/lib/constants"
 import { SortableHeader } from "@/components/tables/SortableHeader"
 import { Badge } from "@/components/ui/badge"
 import { ExternalLink, History } from "lucide-react"
@@ -38,8 +39,19 @@ export const servidorColumns: ColumnDef<Servidor>[] = [
     accessorKey: "cargo",
     size: 180,
     header: ({ column }) => <SortableHeader column={column} title="Cargo" />,
+    // Cargo publicado pelo tribunal e, abaixo, o cargo padronizado (comparável entre tribunais)
     cell: ({ row }) => (
-      <span className="truncate text-sm">{row.getValue("cargo")}</span>
+      <div className="flex flex-col">
+        <span className="truncate text-sm">{row.getValue("cargo")}</span>
+        {row.original.cargo_padronizado && (
+          <span
+            className="truncate text-xs text-muted-foreground"
+            title={`Grupo: ${rotuloGrupo(row.original.grupo_cargo)}`}
+          >
+            {row.original.cargo_padronizado}
+          </span>
+        )}
+      </div>
     ),
   },
   {
