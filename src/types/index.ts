@@ -2,7 +2,6 @@
 export interface Servidor {
   id: string
   nome: string
-  cpf: string
   cargo: string
   /** Cargo comum entre tribunais (objetivo f) — a equivalência é por tribunal + cargo publicado */
   cargo_padronizado: string | null

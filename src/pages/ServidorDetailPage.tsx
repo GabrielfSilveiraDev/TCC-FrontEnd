@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { useParams, useNavigate } from "react-router-dom"
-import { ArrowLeft, AlertCircle, User, Briefcase, MapPin, Building2, Calendar, Info } from "lucide-react"
+import { ArrowLeft, AlertCircle, Briefcase, MapPin, Building2, Calendar, Info } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -97,13 +97,13 @@ export default function ServidorDetailPage() {
       <Card>
         <CardContent className="pt-6">
           {loadingServidor ? (
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {Array.from({ length: 4 }).map((_, i) => (
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {Array.from({ length: 3 }).map((_, i) => (
                 <Skeleton key={i} className="h-12 w-full" />
               ))}
             </div>
           ) : (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 text-sm">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 text-sm">
               <div className="flex items-center gap-2">
                 <Briefcase className="h-4 w-4 text-muted-foreground shrink-0" />
                 <div>
@@ -128,13 +128,6 @@ export default function ServidorDetailPage() {
                 <div>
                   <p className="text-xs text-muted-foreground">Estado</p>
                   <Badge variant="outline" className="font-mono mt-0.5">{servidor?.estado}</Badge>
-                </div>
-              </div>
-              <div className="flex items-center gap-2">
-                <User className="h-4 w-4 text-muted-foreground shrink-0" />
-                <div>
-                  <p className="text-xs text-muted-foreground">CPF</p>
-                  <p className="font-medium font-mono">{servidor?.cpf}</p>
                 </div>
               </div>
             </div>
