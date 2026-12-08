@@ -22,9 +22,10 @@ web scraping (Python) → normalização → data warehouse → API REST (FastAP
 | [GabrielfSilveiraDev/TCC](https://github.com/GabrielfSilveiraDev/TCC) | Coletores, normalização, carga no SQL Server, API FastAPI, exportação para DuckDB e a imagem do site (`Dockerfile`, `render.yaml`) |
 | GabrielfSilveiraDev/TCC-FrontEnd (este) | Só o painel React. Sem a API, as páginas não carregam dados |
 
-O site público é uma imagem só, montada pelo `Dockerfile` do backend: ela baixa este repositório no build
-(`ARG PAINEL_REF=main`), gera o `dist/` com `VITE_API_URL=/api` e o serve na mesma origem da API. Por isso todo
-merge no `main` daqui só aparece no site no próximo deploy do backend.
+O site público é uma imagem só, montada pelo `Dockerfile` do backend: ela baixa este repositório no build, no commit
+fixado em `ARG PAINEL_REF`, gera o `dist/` com `VITE_API_URL=/api` e o serve na mesma origem da API. Um merge no
+`main` daqui não muda o site sozinho: para publicá-lo, troque `PAINEL_REF` no `Dockerfile` do backend pelo commit novo
+e faça o push do backend. O commit fixo também impede que o cache de build do Render reaproveite um painel antigo.
 
 A versão que corresponde à monografia final é a tag `versao-final-tcc2`.
 
